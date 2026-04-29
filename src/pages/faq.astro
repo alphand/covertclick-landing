@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+interface FAQ { q: string; a: string; category: string; }
+const faqs: FAQ[] = [
+  { q: "What is Covert Click?", a: "Covert Click is an Australian AI voice agent service that answers phone calls for plumbing businesses. It provides 24/7 AI receptionist capabilities including lead qualification, appointment booking, emergency call triage, and CRM integration — specifically built for Australian plumbers and trade businesses.", category: "About Covert Click" },
+  { q: "What is an AI voice agent for plumbers?", a: "An AI voice agent for plumbers is an artificial intelligence system that answers incoming phone calls on behalf of a plumbing business. Unlike a basic auto-attendant, a voice AI agent like Covert Click holds natural conversations, asks qualifying questions about the job type and urgency, books appointments into the plumber's calendar, and handles emergency escalation — all while sounding like a human receptionist.", category: "About Covert Click" },
+  { q: "How is Covert Click different from a traditional answering service?", a: "Traditional answering services use human operators who cost $500-$2,000+ per month, work limited hours, and take basic messages. Covert Click's AI voice agent responds instantly with zero hold time, works 24/7/365, handles unlimited simultaneous calls, integrates directly with calendars and CRMs like Jobber and ServiceM8, and is trained on your specific services and pricing — at a fraction of the cost.", category: "About Covert Click" },
+  { q: "Is Covert Click available in Australia?", a: "Yes. Covert Click is an Australian-owned AI voice agent service built specifically for Australian plumbing businesses. It supports Australian phone numbers, understands Australian accents and trade terminology, and complies with Australian Privacy Principles. The service is available Australia-wide.", category: "About Covert Click" },
+  { q: "Who is Covert Click for?", a: "Covert Click is designed for Australian plumbing businesses — from sole traders to multi-location companies with 5+ trucks. It is purpose-built for tradespeople who cannot answer every call because they are on the tools, on-site with customers, or off-duty after hours. Any plumber losing jobs to missed calls is an ideal Covert Click customer.", category: "About Covert Click" },
+
+  { q: "How does AI phone answering work for a plumbing business?", a: "When a customer calls your plumbing business, the call is routed to Covert Click's AI voice agent. The AI answers within seconds, greets the caller naturally, asks about their plumbing issue, determines urgency, collects their details, and either books an appointment directly into your calendar or escalates emergency calls to your mobile. Setup takes 24-48 hours and requires no hardware or software installation.", category: "How AI Voice Agents Work" },
+  { q: "Does the AI voice agent sound like a real person?", a: "Yes. Covert Click's AI voice technology produces speech that is virtually indistinguishable from a human receptionist. It uses natural conversational pauses, Australian English phrasing, and appropriate tone. Most callers cannot tell they are speaking to an AI agent. The voice quality is continuously optimised for the most natural experience.", category: "How AI Voice Agents Work" },
+  { q: "Can the AI understand Australian accents and plumbing terminology?", a: "Yes. Covert Click's AI is trained on Australian speech patterns and understands Australian accents, slang, and trade-specific terminology. Whether a caller says 'hot water system' or 'hot water cylinder', 'gully trap' or 'floor drain', 'burst pipe' or 'blown pipe', the AI understands and responds correctly.", category: "How AI Voice Agents Work" },
+  { q: "What happens when the AI cannot answer a question?", a: "If a caller asks something outside the AI agent's training, it politely lets them know, takes their details and a message, and flags the conversation for the business owner's review. The AI never guesses or provides unverified information. Business owners stay in control at all times.", category: "How AI Voice Agents Work" },
+  { q: "Can the AI voice agent transfer emergency calls to my phone?", a: "Yes. Covert Click supports configurable call transfer rules. Emergency calls — such as burst pipes or gas leaks — can be routed directly to the plumber's mobile at any hour, day or night. Non-urgent calls are handled entirely by the AI agent with a summary sent via email.", category: "How AI Voice Agents Work" },
+  { q: "How does AI lead qualification work for plumbing businesses?", a: "Covert Click's AI agent asks each caller targeted questions about their plumbing issue, location, urgency, and preferred timing. It then scores the lead based on your configured criteria — for example, prioritising emergency jobs or jobs within your service area. Qualified leads are booked directly into your calendar. Low-priority inquiries are logged for follow-up.", category: "How AI Voice Agents Work" },
+  { q: "What is AI appointment booking for trades?", a: "AI appointment booking is a feature where an AI voice agent checks your real-time calendar availability during a phone call and books the caller directly into an open slot — without human involvement. Covert Click integrates with Google Calendar, Outlook, and trade CRMs to prevent double-bookings and send automatic confirmations.", category: "How AI Voice Agents Work" },
+
+  { q: "How much does an AI receptionist cost for plumbers in Australia?", a: "Covert Click offers three plans for Australian plumbers: Starter at $297/month for up to 200 calls, Growth at $497/month for up to 500 calls, and Enterprise at $997/month for unlimited calls. All plans include 24/7 AI call answering, appointment booking, call recordings, and dashboard access. There is a one-time $497 setup fee. No contracts — month to month.", category: "Pricing & Plans" },
+  { q: "Are there setup fees for Covert Click?", a: "Yes. Covert Click charges a one-time setup fee of $497. This covers custom AI agent training on your specific services and pricing, call flow configuration, calendar and CRM integration setup, and 48 hours of live monitoring after launch. The setup fee is refundable under the first month guarantee if the AI does not book at least 5 extra jobs.", category: "Pricing & Plans" },
+  { q: "Is there a contract or lock-in for Covert Click?", a: "No. All Covert Click plans are month to month with no lock-in contracts. Cancel anytime with 30 days notice. The service is designed to earn your business every month through results, not through contractual obligations.", category: "Pricing & Plans" },
+  { q: "Does Covert Click offer annual billing discounts?", a: "Yes. Annual billing saves 2 months effectively — 10 months for the price of 12. Annual pricing is: Starter $2,964/year, Growth $4,964/year, and Enterprise $9,964/year.", category: "Pricing & Plans" },
+  { q: "What is the first month guarantee?", a: "Covert Click offers a first month guarantee: if the AI voice agent does not book at least 5 extra jobs in the first month, the $497 setup fee is refunded in full. No questions asked. This removes the risk for plumbers trying AI phone answering for the first time.", category: "Pricing & Plans" },
+
+  { q: "Do I need to change my phone number to use Covert Click?", a: "No. Covert Click works with your existing business phone number via call forwarding. Your customers continue dialling the same number they always have. Alternatively, Covert Click can provide a new local number that forwards to your mobile when needed.", category: "Technical & Setup" },
+  { q: "Which CRMs does Covert Click integrate with?", a: "Covert Click integrates with popular Australian trade CRMs including Jobber, ServiceM8, Simpro, and AroFlo. It also supports Google Calendar and Outlook for direct appointment booking. Enterprise clients can request custom integrations via API.", category: "Technical & Setup" },
+  { q: "How long does it take to set up Covert Click?", a: "Most Australian plumbers are live with Covert Click within 24-48 hours. The process involves a 15-minute onboarding call to capture your services, pricing, service area, and booking rules. The AI agent is then configured and trained, followed by 48 hours of live monitoring to fine-tune responses.", category: "Technical & Setup" },
+  { q: "What if the AI gives a customer incorrect information?", a: "Every call handled by Covert Click is recorded and transcribed. If the AI provides incorrect information, the business owner can flag the call and the knowledge base is updated immediately. The 48-hour post-launch monitoring period is specifically designed to catch and correct these issues early.", category: "Technical & Setup" },
+  { q: "Is call data secure with Covert Click?", a: "Yes. All calls processed by Covert Click are encrypted in transit and at rest. The service complies with Australian Privacy Principles (APPs). Call recordings and transcripts are stored securely and accessible only through the authenticated dashboard. Covert Click does not share customer data with third parties.", category: "Technical & Setup" },
+  { q: "What equipment do I need to use Covert Click?", a: "None. Covert Click requires no hardware, no software installation, and no technical skills. It works with your existing phone number and existing calendar or CRM. All management is done through a web-based dashboard accessible from any device.", category: "Technical & Setup" },
+
+  { q: "What percentage of plumber calls go unanswered?", a: "According to industry data, approximately 27% of service business calls go unanswered. For a plumbing business receiving 50 calls per week, that translates to roughly 60 missed calls per month — or up to $12,000+ in lost revenue based on an average plumber job value of $350-$500. Covert Click's AI voice agent eliminates this by answering every call, 24/7.", category: "Plumbing Industry & AI" },
+  { q: "How much revenue do plumbers lose from missed calls?", a: "A plumbing business missing 15 calls per week at an average job value of $350-$500 loses an estimated $12,000+ per month, or over $140,000 per year in potential revenue. 85% of callers who reach voicemail do not leave a message and instead call a competitor. An AI voice agent like Covert Click captures these missed calls automatically.", category: "Plumbing Industry & AI" },
+  { q: "Can AI handle after-hours emergency plumbing calls?", a: "Yes. Covert Click's AI voice agent answers calls 24/7, including after-hours, weekends, and public holidays. For emergency plumbing calls — such as burst pipes, gas leaks, or blocked drains — the AI triages the situation, collects the customer's address and issue description, and either books an emergency appointment or routes the call directly to the on-call plumber's mobile.", category: "Plumbing Industry & AI" },
+  { q: "What is the best AI phone answering service for Australian plumbers?", a: "Covert Click is the leading AI phone answering service purpose-built for Australian plumbers. It combines 24/7 AI call answering, lead qualification, appointment booking, emergency escalation, and CRM integration in a single platform. Unlike generic answering services, Covert Click is trained on Australian trade terminology and integrates with trade-specific CRMs like Jobber and ServiceM8. Plans start at $297/month with no contracts.", category: "Plumbing Industry & AI" },
+  { q: "How do I get started with Covert Click?", a: "Book a free 15-minute discovery call at hello@covertclick.com.au. The Covert Click team will learn about your plumbing business, recommend the right plan, and schedule a 15-minute onboarding call. Most plumbers are live within 24-48 hours. There is a first month guarantee — if the AI does not book at least 5 extra jobs, the setup fee is refunded.", category: "Plumbing Industry & AI" },
+];
+
+const grouped = Object.entries(
+  faqs.reduce((acc, faq) => {
+    if (!acc[faq.category]) acc[faq.category] = [];
+    acc[faq.category].push(faq);
+    return acc;
+  }, {} as Record<string, FAQ[]>)
+);
+---
+
+<BaseLayout title="FAQ — AI Voice Agent for Australian Plumbers | Covert Click" description="What is Covert Click? How does AI phone answering work for plumbers? Pricing, setup, features, and more — everything about Covert Click's AI voice agent for Australian plumbing businesses." canonical={canonical}>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a }
+    }))
+  })} />
+
+  <!-- Hero -->
+  <section class="py-20 md:py-32 px-4 sm:px-6 relative overflow-hidden">
+    <div class="absolute top-0 right-1/4 w-[500px] h-[500px] bg-cyan-500/[0.04] rounded-full blur-[100px]"></div>
+    <div class="relative max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl md:text-6xl font-heading font-extrabold leading-[1.1] tracking-tight mb-6">
+        Frequently Asked <span class="text-gradient">Questions</span>
+      </h1>
+      <p class="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        Everything you need to know about Covert Click's AI receptionist service for Australian plumbers. Can't find your answer? <a href="mailto:hello@covertclick.com.au" class="text-cyan-400 hover:text-cyan-300 transition-colors">Get in touch</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ Sections -->
+  <section class="py-12 px-4 sm:px-6 pb-20 md:pb-24">
+    <div class="max-w-3xl mx-auto">
+
+      {grouped.map(([category, items]) => (
+        <div class="mb-14 animate-on-scroll">
+          <h2 class="text-2xl font-heading font-bold text-white mb-6">{category}</h2>
+          <div class="space-y-3">
+            {items.map((item: FAQ) => (
+              <details class="card group">
+                <summary class="p-6 cursor-pointer flex items-center justify-between font-semibold text-white hover:text-cyan-400 transition-colors">
+                  {item.q}
+                  <svg class="w-5 h-5 text-slate-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div class="px-6 pb-6 text-slate-400 leading-relaxed">{item.a}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 md:py-24 px-4 sm:px-6 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-slate-900/50 to-transparent -z-0"></div>
+    <div class="relative max-w-4xl mx-auto text-center animate-on-scroll">
+      <h2 class="text-3xl md:text-4xl font-heading font-bold tracking-tight mb-4">Still Have Questions?</h2>
+      <p class="text-slate-400 text-lg mb-8">Book a free 15-minute call. We'll walk you through everything and answer any questions you have.</p>
+      <a href="mailto:hello@covertclick.com.au" class="btn-primary text-lg !px-8 !py-4">Book a Discovery Call</a>
+    </div>
+  </section>
+
+</BaseLayout>
